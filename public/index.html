@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planetary Data Metrics</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #222222;
+        --accent: #bc4a00;
+        --gray: #575757;
+        --bg-alt: #f2f2f2;
+        --border: #dcdcdc;
+        --font-main: system-ui, -apple-system, sans-serif;
+        color-scheme: light dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --text: #eeeeee;
+          --accent: #ff9d0a;
+          --gray: #b0b0b0;
+          --bg-alt: #1e1e1e;
+          --border: #383838;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-main);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+        line-height: 1.6;
+        background-color: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        border-bottom: 3px solid var(--accent);
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+      }
+
+      header h1 {
+        margin: 0;
+        color: var(--accent);
+        font-size: 1.8rem;
+      }
+
+      nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        font-weight: 600;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        border-collapse: separate;
+        border-spacing: 0;
+        letter-spacing: 0.5px;
+        font-size: 0.85rem;
+      }
+
+      caption {
+        display: block;
+        position: sticky;
+        left: 0;
+        padding: 1.5rem;
+        font-weight: 600;
+        color: var(--gray);
+        text-align: left;
+        background-color: var(--bg-alt);
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+      }
+
+      thead th {
+        background-color: var(--bg-alt);
+        color: var(--text);
+        font-weight: 700;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      th[scope="row"] {
+        position: sticky;
+        left: 0;
+        background-color: var(--bg);
+        z-index: 5;
+        border-right: 2px solid var(--accent);
+        font-weight: 700;
+      }
+
+      th[scope="rowgroup"] {
+        background-color: var(--bg-alt);
+        font-style: italic;
+        color: var(--gray);
+        z-index: 1;
+      }
+
+      th,
+      td {
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 15px;
+        white-space: nowrap;
+      }
+
+      thead tr th:nth-child(2) {
+        position: sticky;
+        left: 0;
+        top: 0;
+        z-index: 11;
+        background-color: var(--bg-alt);
+        border-right: 2px solid var(--accent);
+      }
+
+      th:last-child,
+      td:last-child {
+        border-right: none;
+      }
+
+      tr:last-child td,
+      tr:last-child th {
+        border-bottom: none;
+      }
+
+      td {
+        text-align: center;
+      }
+
+      tbody tr:nth-child(even) td {
+        background-color: rgba(128, 128, 128, 0.05);
+      }
+
+      tbody tr:hover td,
+      tbody tr:hover th[scope="row"] {
+        background-color: rgba(188, 74, 0, 0.05);
+      }
+
+      .highlight-col {
+        background-color: rgba(188, 74, 0, 0.03);
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding: 2rem 0;
+        border-top: 1px solid var(--border);
+        font-size: 0.9rem;
+        color: var(--gray);
+        text-align: center;
+      }
+
+      abbr {
+        text-decoration-color: var(--accent);
+        cursor: help;
+      }
+
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+
+      table:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Planets</h1>
+      <nav>
+        <ul>
+          <li><a href="#">Get started</a></li>
+          <li><a href="#">Photos</a></li>
+          <li><a href="#">Forum</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="content">
+        <h2>Planetary Data Metrics</h2>
+        <table tabindex="0" role="region" aria-label="Planetary data table">
+          <caption>
+            Physical characteristics of the planets in our solar system. All
+            values are metric.
+          </caption>
+          <colgroup>
+            <col span="2" />
+            <col class="highlight-col" />
+            <col span="9" />
+          </colgroup>
+          <thead>
+            <tr>
+              <td colspan="2"></td>
+              <th scope="col">Name</th>
+              <th scope="col">Mass (10<sup>24</sup>kg)</th>
+              <th scope="col">Diameter (km)</th>
+              <th scope="col">Density (kg/m<sup>3</sup>)</th>
+              <th scope="col">Gravity (m/s<sup>2</sup>)</th>
+              <th scope="col">Length of day (hours)</th>
+              <th scope="col">Distance from Sun (10<sup>6</sup>km)</th>
+              <th scope="col">Mean temperature (°C)</th>
+              <th scope="col">Number of moons</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th rowspan="4" colspan="2" scope="rowgroup">
+                Terrestrial planets
+              </th>
+              <th scope="row">Mercury</th>
+              <td>0.330</td>
+              <td>4,879</td>
+              <td>5427</td>
+              <td>3.7</td>
+              <td>4222.6</td>
+              <td>57.9</td>
+              <td>167</td>
+              <td>0</td>
+              <td>Closest to the Sun</td>
+            </tr>
+            <tr>
+              <th scope="row">Venus</th>
+              <td>4.87</td>
+              <td>12,104</td>
+              <td>5243</td>
+              <td>8.9</td>
+              <td>2802.0</td>
+              <td>108.2</td>
+              <td>464</td>
+              <td>0</td>
+              <td>Extreme pressure</td>
+            </tr>
+            <tr>
+              <th scope="row">Earth</th>
+              <td>5.97</td>
+              <td>12,756</td>
+              <td>5514</td>
+              <td>9.8</td>
+              <td>24.0</td>
+              <td>149.6</td>
+              <td>15</td>
+              <td>1</td>
+              <td>Our world</td>
+            </tr>
+            <tr>
+              <th scope="row">Mars</th>
+              <td>0.642</td>
+              <td>6,792</td>
+              <td>3933</td>
+              <td>3.7</td>
+              <td>24.7</td>
+              <td>227.9</td>
+              <td>-65</td>
+              <td>2</td>
+              <td>The red planet</td>
+            </tr>
+            <tr>
+              <th rowspan="4" scope="rowgroup">Jovian planets</th>
+              <th rowspan="2" scope="rowgroup">Gas giants</th>
+              <th scope="row">Jupiter</th>
+              <td>1898</td>
+              <td>142,984</td>
+              <td>1326</td>
+              <td>23.1</td>
+              <td>9.9</td>
+              <td>778.6</td>
+              <td>-110</td>
+              <td>67</td>
+              <td>The largest planet</td>
+            </tr>
+            <tr>
+              <th scope="row">Saturn</th>
+              <td>568</td>
+              <td>120,536</td>
+              <td>687</td>
+              <td>9.0</td>
+              <td>10.7</td>
+              <td>1433.5</td>
+              <td>-140</td>
+              <td>62</td>
+              <td>Famous rings</td>
+            </tr>
+            <tr>
+              <th rowspan="2" scope="rowgroup">Ice giants</th>
+              <th scope="row">Uranus</th>
+              <td>86.8</td>
+              <td>51,118</td>
+              <td>1271</td>
+              <td>8.7</td>
+              <td>17.2</td>
+              <td>2872.5</td>
+              <td>-195</td>
+              <td>27</td>
+              <td>Tilted axis</td>
+            </tr>
+            <tr>
+              <th scope="row">Neptune</th>
+              <td>102</td>
+              <td>49,528</td>
+              <td>1638</td>
+              <td>11.0</td>
+              <td>16.1</td>
+              <td>4495.1</td>
+              <td>-200</td>
+              <td>14</td>
+              <td>Windiest world</td>
+            </tr>
+            <tr>
+              <th colspan="2" scope="rowgroup">Dwarf planets</th>
+              <th scope="row">Pluto</th>
+              <td>0.0146</td>
+              <td>2,370</td>
+              <td>2095</td>
+              <td>0.7</td>
+              <td>153.3</td>
+              <td>5906.4</td>
+              <td>-225</td>
+              <td>5</td>
+              <td>Declassified in 2006</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2026 Solar Database. All astronomical data sourced via
+        <abbr title="National Aeronautics and Space Administration">NASA</abbr>.
+      </p>
+    </footer>
+  </body>
+</html>
